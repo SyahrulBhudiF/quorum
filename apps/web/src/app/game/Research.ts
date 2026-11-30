@@ -1451,12 +1451,13 @@ const attachTree = (host: HTMLElement): (() => void) => {
   })
   const events = new AbortController()
   dragScroll(view, events.signal)
-  /* A track grows sideways and most fit the window's height, so a vertical wheel moves the tree
-     sideways. A track taller than the window still scrolls down by drag or scrollbar. */
+  /* A track grows sideways, and most fit the window's height, so a vertical wheel moves a track
+     that has nothing to scroll down sideways. A taller track scrolls down as usual. */
   view.addEventListener(
     'wheel',
     (event) => {
       if (isPhone() || event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+      if (view.scrollHeight > view.clientHeight) return
       event.preventDefault()
       view.scrollLeft +=
         event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * 16 : event.deltaY
